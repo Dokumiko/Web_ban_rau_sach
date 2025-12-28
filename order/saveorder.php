@@ -42,10 +42,12 @@
                     mysqli_query($mysqli, $sql_detail);
                 }
             }
-            unset($_SESSION['cart']); 
+            // --- SỬA LỖI 2: Tạm thời KHÔNG xóa giỏ hàng ở đây ---
+            // Việc xóa giỏ hàng sẽ chuyển sang file phuongthucthanhtoan.php
+            // unset($_SESSION['cart']); 
         }
 		
-        // QUAN TRỌNG: Chuyển hướng sang trang chọn thanh toán
+        // Chuyển hướng sang trang chọn thanh toán
 		header("location:phuongthucthanhtoan.php?id=$ID_ThanhVien");
 	}
 ?>

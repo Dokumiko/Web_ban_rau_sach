@@ -25,10 +25,10 @@ $row = mysqli_fetch_array($query_ThanhVien);
 <body>
   <div class="sticky-top">
     <div class="menu sticky-top">
-      <nav class="navbar navbar-expand-lg header-custom" style="background-color: #248A32;">
+      <nav class="navbar navbar-expand-lg header-custom" style="background-color: #4fc53bff;">
         <div class="container-fluid font-header-custom">
           <a class="navbar-branch" href="../index.php">
-            <img src="../image/logo/logochinh.png" height="80">
+            <img src="../image/logo/logochinh.png" height="120">
           </a>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
             data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
@@ -108,7 +108,8 @@ $row = mysqli_fetch_array($query_ThanhVien);
                 </tr>
               </thead>
               <?php
-              if (isset($_SESSION['cart'])) {
+              // Sửa logic hiển thị: Kiểm tra giỏ hàng có tồn tại và không rỗng
+              if (isset($_SESSION['cart']) && !empty($_SESSION['cart'])) {
                 $i = 0;
                 $allMoney = 0;
                 $allAmount = 0;
@@ -146,7 +147,7 @@ $row = mysqli_fetch_array($query_ThanhVien);
               ?>
 
             </table>
-            <?php if (isset($_SESSION['cart'])) {
+            <?php if (isset($_SESSION['cart']) && !empty($_SESSION['cart'])) {
               foreach ($_SESSION['cart'] as $value) {
                 $Money = $value['qty'] * $value['GiaBan'];
                 $amount = $value['qty'];
@@ -171,12 +172,17 @@ $row = mysqli_fetch_array($query_ThanhVien);
             </br>
             </br>
         </div>
-        <input type="submit" class="btn btn-info" name='submit' value="Thanh toán" style="float:right; width: 20%">
+        
+        <!-- SỬA LỖI 1: Chỉ hiện nút Thanh toán khi giỏ hàng có sản phẩm -->
+        <?php if (isset($_SESSION['cart']) && count($_SESSION['cart']) > 0): ?>
+            <input type="submit" class="btn btn-info" name='submit' value="Thanh toán" style="float:right; width: 20%">
+        <?php endif; ?>
+        
         </form>
         <?php
         } else {
           ?>
-        <h4>Vui lòng đăng nhập để mua hàng0</h4>
+        <h4>Vui lòng đăng nhập để mua hàng</h4>
         <?php
         }
         ?>

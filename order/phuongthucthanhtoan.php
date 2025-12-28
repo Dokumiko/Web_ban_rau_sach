@@ -32,6 +32,12 @@ if (isset($_POST['dathang'])) {
     $sql_update = "UPDATE hoadon SET HinhThucThanhToan = '$hinh_thuc' WHERE ID_HoaDon = '$id_hoadon'";
     mysqli_query($mysqli, $sql_update);
 
+    // --- SỬA LỖI 2: XÓA GIỎ HÀNG TẠI ĐÂY (SAU KHI ĐÃ CHỐT PHƯƠNG THỨC THANH TOÁN) ---
+    if(isset($_SESSION['cart'])) {
+        unset($_SESSION['cart']);
+    }
+    // --------------------------------------------------------------------------------
+
     if ($hinh_thuc == "Chuyển khoản") {
         // Nếu chọn Chuyển khoản -> Bật cờ hiện QR lên
         $showQR = true;
@@ -86,6 +92,7 @@ if (isset($_POST['dathang'])) {
     <main role="main">
         <div class="container mt-4">
             
+            <!-- TRƯỜNG HỢP 1: HIỆN MÃ QR (SAU KHI KHÁCH CHỌN CHUYỂN KHOẢN VÀ BẤM XÁC NHẬN) -->
             <?php if ($showQR): ?>
             <div class="row justify-content-center">
                 <div class="col-md-6">
@@ -93,6 +100,7 @@ if (isset($_POST['dathang'])) {
                         <h3 class="text-success font-weight-bold">Quét mã để thanh toán</h3>
                         <p class="text-muted">Mở App Ngân hàng hoặc MoMo/ZaloPay để quét</p>
                         
+                        <!-- ẢNH QR ĐỘNG TỪ API -->
                         <img src="<?php echo $qr_url; ?>" class="qr-img" alt="Mã QR thanh toán">
                         
                         <div class="alert alert-light border text-left bg-white">
@@ -111,6 +119,7 @@ if (isset($_POST['dathang'])) {
                 </div>
             </div>
 
+            <!-- TRƯỜNG HỢP 2: FORM CHỌN PHƯƠNG THỨC (HIỆN RA ĐẦU TIÊN) -->
             <?php else: ?>
             <form method="post" action="">
                 <div class="py-4 text-center">
@@ -119,6 +128,7 @@ if (isset($_POST['dathang'])) {
                 </div>
 
                 <div class="row">
+                    <!-- Cột trái: Thông tin tiền -->
                     <div class="col-md-5 order-md-2 mb-4">
                         <h4 class="d-flex justify-content-between align-items-center mb-3">
                             <span class="text-muted">Tổng thanh toán</span>
@@ -138,6 +148,7 @@ if (isset($_POST['dathang'])) {
                         </ul>
                     </div>
 
+                    <!-- Cột phải: Chọn thanh toán -->
                     <div class="col-md-7 order-md-1">
                         <h4 class="mb-3">Thông tin người nhận</h4>
                         <div class="card p-3 mb-4 bg-light">
@@ -148,12 +159,14 @@ if (isset($_POST['dathang'])) {
 
                         <h4 class="mb-3">Hình thức thanh toán</h4>
                         <div class="d-block my-3">
+                            <!-- Lựa chọn 1: Tiền mặt -->
                             <div class="custom-control custom-radio mb-3">
                                 <input id="tienmat" name="selectPay" type="radio" class="custom-control-input" value="Tiền mặt" checked>
                                 <label class="custom-control-label font-weight-bold" for="tienmat">Thanh toán tiền mặt (COD)</label>
                                 <div class="text-muted small ml-4">Thanh toán trực tiếp cho shipper khi nhận hàng.</div>
                             </div>
                             
+                            <!-- Lựa chọn 2: Chuyển khoản -->
                             <div class="custom-control custom-radio">
                                 <input id="chuyenkhoan" name="selectPay" type="radio" class="custom-control-input" value="Chuyển khoản">
                                 <label class="custom-control-label font-weight-bold" for="chuyenkhoan">Chuyển khoản Ngân hàng (Quét mã QR)</label>

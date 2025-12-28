@@ -43,10 +43,10 @@ session_start();
 <body>
   <div class="sticky-top">
     <div class="menu sticky-top">
-      <nav class="navbar navbar-expand-lg header-custom"  style="background-color: #248A32;">
+      <nav class="navbar navbar-expand-lg header-custom"  style="background-color: #4fc53bff;">
         <div class="container-fluid font-header-custom">
           <a class="navbar-branch" href="../index.php">
-            <img src="../image/logo/logochinh.png" height="80">
+            <img src="../image/logo/logochinh.png" height="120">
           </a>
           <button class="navbar-toggler"  type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
@@ -111,12 +111,12 @@ session_start();
 
 
 <!-- <div class="position-fixed" style="align-items:center;top:225px; left:35px;">
-      <a href="https://vzone.vn/wp-content/uploads/2020/10/Nen-mua-sua-vinamilk-khuyen-mai-hay-la-khong.jpg?v=1604044976">
+      <a href="https://soibien.vn/tin-tuc/phan-biet-rau-tieu-chuan-rau-huu-co-va-gap">
       <img style="" src="../image/thanh3.jpg" width="120">
       </a>
     </div> -->
    <!-- <div class="position-fixed" style="align-items:center;top:225px; left:35px;">
-      <a href="https://vzone.vn/wp-content/uploads/2020/10/Nen-mua-sua-vinamilk-khuyen-mai-hay-la-khong.jpg?v=1604044976">
+      <a href="https://soibien.vn/tin-tuc/phan-biet-rau-tieu-chuan-rau-huu-co-va-gap">
       <img style="" src="../image/thanh3.jpg" width="120">
       </a>
     </div> -->
@@ -255,7 +255,7 @@ while($row_fru = mysqli_fetch_array($query_fru)){
       </a>
     </div> -->
     <div class="position-fixed" style="align-items:center;top:225px; right:15px;">
-      <a href="https://vzone.vn/wp-content/uploads/2020/10/Nen-mua-sua-vinamilk-khuyen-mai-hay-la-khong.jpg?v=1604044976">
+      <a href="https://soibien.vn/tin-tuc/phan-biet-rau-tieu-chuan-rau-huu-co-va-gap">
         <img style="float: right;" src="../image/quangcaoo/thanh2.png" width="50%">
       </a>
     </div>
@@ -269,7 +269,8 @@ while($row_fru = mysqli_fetch_array($query_fru)){
     
       
     <p class="site-footer__copyright-content">
-      © 2025, 
+      © 2025, Cửa hàng Rau Sạch Online
+    </p>
       <a href="http://localhost/BanThucPham/index.php" \title=""style=" color: red" >  </a>
     </div>  
   </div>      

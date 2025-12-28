@@ -1,7 +1,7 @@
 <?php
 include("conection.php");
-// Lấy sản phẩm mới nhất
-$sql_product = "SELECT * FROM sanpham ORDER BY ID_SanPham DESC LIMIT 8";
+// Lấy sản phẩm: Ưu tiên mức giảm giá cao nhất lên đầu, sau đó đến sản phẩm mới nhất
+$sql_product = "SELECT * FROM sanpham ORDER BY GiamGia DESC, ID_SanPham DESC LIMIT 8";
 $query_product = mysqli_query($mysqli, $sql_product);
 ?>
 
