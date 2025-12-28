@@ -31,15 +31,14 @@ if (!isset($_SESSION['admin'])) {
                         <i class="plus-icon fas fa-plus-circle"></i>
                     </button>
                     <div class="dropdown-menu">
-                        <a class="dropdown-item" href="?view=add-post">Thêm sản phẩm</a>
-                        <a class="dropdown-item" href="?view=add-product">Thêm thêm danh mục</a>
+                        <a class="dropdown-item" href="?view=add-product">Thêm sản phẩm</a>
                         <a class="dropdown-item" href="?view=add-post">Thêm nhà cung cấp</a>
                     </div>
                 </div>
                 <div class="btn-group">
                     <button type="button" class="btn dropdown-toggle" data-toggle="dropdown" aria-haspopup="true"
                         aria-expanded="false">
-                        Chúc Thu
+                        Đặng Vinh
                     </button>
                     <div class="dropdown-menu dropdown-menu-right">
                         <a class="dropdown-item" href="#">Tài khoản</a>
@@ -76,14 +75,14 @@ if (!isset($_SESSION['admin'])) {
                         </ul>
                     </li>
 
-                    <li class="nav-link active">
+                    <li class="nav-link">
                         <a href="?view=list-product">
                             <div class="nav-link-icon d-inline-flex">
                                 <i class="far fa-folder"></i>
                             </div>
                             Sản phẩm
                         </a>
-                        <i class="arrow fas fa-angle-down"></i>
+                        <i class="arrow fas fa-angle-right"></i>
                         <ul class="sub-menu">
                             <li><a href="?view=add-product">Thêm mới</a></li>
                             <li><a href="?view=list-product">Danh sách</a></li>
@@ -95,7 +94,7 @@ if (!isset($_SESSION['admin'])) {
                             <div class="nav-link-icon d-inline-flex">
                                 <i class="far fa-folder"></i>
                             </div>
-                            Thống kê doanh thu
+                            Quản lý đơn hàng
                         </a>
                         <i class="arrow fas fa-angle-right"></i>
                         <ul class="sub-menu">

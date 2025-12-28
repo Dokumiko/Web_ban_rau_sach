@@ -8,7 +8,7 @@ if (isset($_POST['login'])) {
   $query_getName = mysqli_query($mysqli, $sql_getName);
   $row_getName = mysqli_fetch_array($query_getName);
   if ($username == '' || $password == '') {
-    $checkLogin = 'Xin nhập đủ!!';
+    $checkLogin = 'Hãy nhập đủ thông tin!';
   } else {
     $sql_login = mysqli_query($mysqli, "SELECT * FROM thanhvien WHERE 
 			TenDangNhap = '$username' AND MatKhau = '$password' LIMIT 1");
@@ -23,9 +23,7 @@ if (isset($_POST['login'])) {
       header("location:../index.php");
     } else {
       $checkLogin = 'Tài khoản hoặc mật khẩu sai';
-      ?>
-      <a href="login.php">Quay lại trang đăng nhập</a>
-      <?php
+      // Đã xóa dòng link quay lại trang đăng nhập ở đây theo yêu cầu
     }
   }
 }

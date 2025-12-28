@@ -56,9 +56,6 @@ $query_NoOrder=mysqli_query($mysqli,$sql_NoOrder);
 
 
           <?php if(isset($_SESSION['TenDangNhap'])) { ?>
-            <li class="nav-item">
-              <a class="nav-link" href="contact.php?id=<?php echo $_SESSION['ID_ThanhVien']?>" style="color:white;">LIÊN HỆ</a>
-            </li>
             <li class="nav-item" >
               <a class="nav-link active"  href="#" style="color:white;">LỊCH SỬ ĐẶT HÀNG</a>
             </li>

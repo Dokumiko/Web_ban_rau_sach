@@ -74,7 +74,8 @@ if (isset($_POST['login'])) {
             </tr>
           </form>
           </br>
-          </form>
+          <!-- Thêm link quay lại trang đăng nhập thành viên -->
+          <a style="float: right;" class="text-info" href="../ThanhVien/login.php">Quay lại trang đăng nhập cho thành viên</a>
         </div>
       </div>
     </div>

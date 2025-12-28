@@ -60,10 +60,10 @@ $row = mysqli_fetch_array($query_Cus);
 <body>
   <div class="sticky-top">
     <div class="menu sticky-top">
-      <nav class="navbar navbar-expand-lg header-custom" style="background-color: #248A32;">
+      <nav class="navbar navbar-expand-lg header-custom" style="background-color: #4fc53bff;">
         <div class="container-fluid font-header-custom">
           <a class="navbar-branch" href="../index.php">
-            <img src="../image/logo/logochinh.png" height="80">
+            <img src="../image/logo/logochinh.png" height="120">
           </a>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
             data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
@@ -83,7 +83,9 @@ $row = mysqli_fetch_array($query_Cus);
                 <a class="nav-link" href="../cart" style="color:white;">GIỎ HÀNG</a>
               </li>
               <?php if (isset($_SESSION['TenDangNhap'])) { ?>
-
+                <li class="nav-item" >
+                  <a class="nav-link active" href="../historyOrder.php" style="color:white;">LỊCH SỬ ĐẶT HÀNG</a>
+                </li>
                 <li class="nav-item">
                   <a class="nav-link" href="../ThanhVien/logout.php" style="color:white;">ĐĂNG XUẤT</a>
                 </li>
@@ -154,7 +156,8 @@ $row = mysqli_fetch_array($query_Cus);
       <div class="space" style="text-align: center; background-color: #white ">
 
         <p class="site-footer__copyright-content">
-          © 2025,
+          © 2025, Cửa hàng Rau Sạch Online
+        </p>
           <a href="http://localhost/BanThucPham/index.php" \title="" style=" color: red"> </a>
       </div>
     </div>
