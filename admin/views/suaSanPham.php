@@ -1,15 +1,24 @@
 <?php
 include("../../conection.php");
+
+// Lấy thông tin sản phẩm hiện tại
 if (isset($_GET['id'])) {
     $ID_SanPham = $_GET['id'];
     $sql_getSanPham = "SELECT * FROM sanpham where ID_SanPham=$ID_SanPham LIMIT 1";
     $query_getSanPham = mysqli_query($mysqli, $sql_getSanPham);
     $row = mysqli_fetch_array($query_getSanPham);
 }
+
+// Xử lý khi bấm nút Sửa
 if (isset($_POST['submit'])) {
     $TenSanPham = $_POST['TenSanPham'];
     $MoTa = $_POST['MoTa'];
     $GiaBan = $_POST['GiaBan'];
+    
+    // [QUAN TRỌNG] Lấy giá trị giảm giá từ form
+    $GiamGia = isset($_POST['GiamGia']) ? intval($_POST['GiamGia']) : 0;
+
+    // Validate
     if ($TenSanPham == "") {
         echo "Vui lòng nhập đủ tên!<br />";
     }
@@ -19,8 +28,16 @@ if (isset($_POST['submit'])) {
     if ($GiaBan == "") {
         echo "Vui lòng nhập giá bán!<br />";
     }
+
     if ($TenSanPham != "" && $MoTa != "" && $GiaBan != "") {
-        $sql_fix = "UPDATE sanpham SET TenSanPham = '" . $TenSanPham . "', MoTa = '" . $MoTa . "',GiaBan = '" . $GiaBan . "' WHERE ID_SanPham= '$_GET[id]' ";
+        // [ĐÃ SỬA] Thêm cập nhật cột GiamGia vào câu lệnh SQL
+        $sql_fix = "UPDATE sanpham SET 
+                    TenSanPham = '" . $TenSanPham . "', 
+                    MoTa = '" . $MoTa . "',
+                    GiaBan = '" . $GiaBan . "',
+                    GiamGia = '" . $GiamGia . "' 
+                    WHERE ID_SanPham= '$_GET[id]' ";
+                    
         mysqli_query($mysqli, $sql_fix);
         header("location: ../index.php?view=list-product");
     }
@@ -60,7 +77,7 @@ if (isset($_POST['submit'])) {
                 <div class="btn-group">
                     <button type="button" class="btn dropdown-toggle" data-toggle="dropdown" aria-haspopup="true"
                         aria-expanded="false">
-                        Chúc Thu
+                        Đặng Vinh
                     </button>
                     <div class="dropdown-menu dropdown-menu-right">
                         <a class="dropdown-item" href="#">Tài khoản</a>
@@ -116,7 +133,7 @@ if (isset($_POST['submit'])) {
                             <div class="nav-link-icon d-inline-flex">
                                 <i class="far fa-folder"></i>
                             </div>
-                            Bán hàng
+                            Quản lý đơn hàng
                         </a>
                         <i class="arrow fas fa-angle-right"></i>
                         <ul class="sub-menu">
@@ -128,7 +145,7 @@ if (isset($_POST['submit'])) {
                             <div class="nav-link-icon d-inline-flex">
                                 <i class="far fa-folder"></i>
                             </div>
-                            Users
+                            Quản lý thành viên
                         </a>
                         <i class="arrow fas fa-angle-right"></i>
 
@@ -138,17 +155,7 @@ if (isset($_POST['submit'])) {
                         </ul>
                     </li>
 
-                    <!-- <li class="nav-link"><a>Bài viết</a>
-                        <ul class="sub-menu">
-                            <li><a>Thêm mới</a></li>
-                            <li><a>Danh sách</a></li>
-                            <li><a>Thêm danh mục</a></li>
-                            <li><a>Danh sách danh mục</a></li>
-                        </ul>
-                    </li>
-                    <li class="nav-link"><a>Sản phẩm</a></li>
-                    <li class="nav-link"><a>Đơn hàng</a></li>
-                    <li class="nav-link"><a>Hệ thống</a></li> -->
+                    
 
                 </ul>
             </div>
@@ -167,8 +174,7 @@ if (isset($_POST['submit'])) {
                                 </div>
                                 <div class="form-group">
                                     <label for="name">Mô tả</label>
-                                    <input class="form-control" type="text" name="MoTa" id="name"
-                                        value="<?php echo $row['MoTa'] ?>">
+                                    <textarea class="form-control" name="MoTa" id="mota" rows="6" required><?php echo $row['MoTa'] ?></textarea>
                                 </div>
                                 <div class="form-group">
                                     <label for="name">Giá Bán</label>
@@ -176,11 +182,10 @@ if (isset($_POST['submit'])) {
                                         value="<?php echo $row['GiaBan'] ?>">
                                 </div>
                                 <div class="form-group">
-                                    <label for="formFile">Hình ảnh</label>
-                                    <img style="width: 276px;height: 247px;"
-                                        src="../../image/product/<?php echo $row['Img']; ?>">
-                                    <input class="form-control" type="file" name="image"
-                                        value="<?php echo $row['Img']; ?>">
+                                    <label for="discount">Giảm giá (%)</label>
+                                    <input type="number" class="form-control" name="GiamGia" id="discount"
+                                        value="<?php echo isset($row['GiamGia']) ? $row['GiamGia'] : 0; ?>" 
+                                        min="0" max="100" placeholder="VD: 10">
                                 </div>
 
                                 <input type="submit" class="btn btn-primary" name="submit" value="Sửa">

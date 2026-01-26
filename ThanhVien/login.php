@@ -1,20 +1,23 @@
 <?php
 include("../conection.php");
 session_start();
+
 if (isset($_POST['login'])) {
   $username = $_POST['username'];
   $password = $_POST['password'];
+  
+  // Lấy thông tin user
   $sql_getName = "SELECT * FROM thanhvien WHERE TenDangNhap = '$username' LIMIT 1";
   $query_getName = mysqli_query($mysqli, $sql_getName);
   $row_getName = mysqli_fetch_array($query_getName);
+  
   if ($username == '' || $password == '') {
     $checkLogin = 'Hãy nhập đủ thông tin!';
   } else {
-    $sql_login = mysqli_query($mysqli, "SELECT * FROM thanhvien WHERE 
-			TenDangNhap = '$username' AND MatKhau = '$password' LIMIT 1");
+
+    $sql_login = mysqli_query($mysqli, "SELECT * FROM thanhvien WHERE TenDangNhap = '$username' AND MatKhau = '$password' LIMIT 1");
     $count = mysqli_num_rows($sql_login);
-    $sql_name = mysqli_query($mysqli, "SELECT HoVaTen FROM thanhvien WHERE TenDangNhap= '$username'LIMIT 1");
-    $countname = mysqli_num_rows($sql_name);
+    
     if ($count > 0) {
       $_SESSION['TenDangNhap'] = $username;
       $_SESSION['HoVaTen'] = $row_getName['HoVaTen'];
@@ -22,77 +25,97 @@ if (isset($_POST['login'])) {
       $_SESSION['Email'] = $row_getName['Email'];
       header("location:../index.php");
     } else {
-      $checkLogin = 'Tài khoản hoặc mật khẩu sai';
-      // Đã xóa dòng link quay lại trang đăng nhập ở đây theo yêu cầu
+      $checkLogin = 'Tên đăng nhập hoặc mật khẩu sai';
     }
   }
 }
 ?>
+
 <!DOCTYPE html>
-<html>
-
+<html lang="vi">
 <head>
-  <meta charset=utf-8>
-  <title>Đăng nhập</title>
-  <link rel="stylesheet" href="../bootstrap/css/bootstrap.min.css">
-  <link rel="stylesheet" href="../bootstrap/css/bootstrap.css">
-  <link rel="stylesheet" href="../bootstrap/js/bootstrap.bundle.js">
-  <link rel="stylesheet" href="../bootstrap/js/bootstrap.bundle.min.js">
-  <link rel="stylesheet" href="login.css">
-  <link rel="stylesheet" href="../style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Cửa hàng Rau Sạch</title>
+    <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            height: 100vh;
+        }
+        #login .container #login-row #login-column #login-box {
+            margin-top: 60px;
+            max-width: 600px;
+            min-height: 380px;
+            border: 1px solid #e3e3e3;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        #login .container #login-row #login-column #login-box #login-form {
+            padding: 20px;
+        }
+        .btn-custom {
+            background-color: #17a2b8;
+            color: white;
+            border-radius: 50px;
+        }
+        .btn-custom:hover {
+            background-color: #138496;
+            color: white;
+        }
+    </style>
 </head>
-
 <body>
-  <div class="menu">
-    <!-- <nav style="display: inline-block" class="navbar navbar-expand-lg navbar-light bg-light">
-      <a style=" float: left" class="navbar-brand" href="#">CỬA HÀNG LATOP</a>
-      </nav> -->
-
-  </div>
-  <div id="login" class="container">
-
-    </br>
-    <!-- <div style="width: 50%;"> -->
-    <div id="login-row" class="row justify-content-center align-items-center">
-      <div style="background:#CCFFFF	" id="login-column" class="col-md-6">
-        <div id="login-box" class="col-md-12">
-          <h2 class="text-center text-info">Đăng Nhập Tài Khoản Của Bạn</h2> </br>
-          <h4 style="text-align:center;color:red">
-            <?php if (isset($checkLogin)) {
-              echo $checkLogin;
-            } else {
-              echo " ";
-            }
-            ?>
-          </h4>
-
-          <form method="POST" action="">
-            <tr>
-              <div class="form-group">
-                <td class="text-info">Tên đăng nhập:</td><br>
-                <td><input class="form-control" type="text" name="username"></td>
-              </div>
-              <div class="form-group">
-                <td class="text-info">Mật khẩu:</td><br>
-                <td> <input class="form-control" type="password" name="password"></td>
-              </div>
-              </br>
-              <td> <input style="margin-top: -10px" type="submit" class="btn btn-info btn-md" name="login"
-                  value="ĐĂNG NHẬP"></td>
-            </tr>
-          </form>
-          </br>
-          <h6 style="margin-top: -15px"> Bạn chưa có tài khoản? Hãy đăng kí</h6>
-          <a style=" float: right" class="text-info" href="../admin/login.php">Bạn là admin?</a>
-          <form method="POST" action="register.php">
-            <td><input style="margin-bottom: 10px" type="submit" class="btn btn-info btn-md" name="register"
-                value="ĐĂNG KÍ"></td>
-          </form>
+    <div id="login">
+        <!-- Nút quay lại trang chủ -->
+        <div class="container pt-4">
+            <a href="../index.php" class="btn btn-outline-secondary btn-sm">
+                <i class="fas fa-arrow-left mr-1"></i> Quay lại trang chủ
+            </a>
         </div>
-      </div>
-    </div>
-  </div>
-  </div>
-</body>
 
+        <div class="container">
+            <div id="login-row" class="row justify-content-center align-items-center">
+                <div id="login-column" class="col-md-6">
+                    <div id="login-box" class="col-md-12">
+                        <form id="login-form" class="form" action="" method="post">
+                            <h3 class="text-center text-info mb-4">ĐĂNG NHẬP</h3>
+                            
+                            <!-- Thông báo lỗi -->
+                            <div style="text-align:center; color:red; min-height: 25px;">
+                                <?php echo isset($checkLogin) ? $checkLogin : ""; ?>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="username" class="text-dark font-weight-bold">Tên đăng nhập:</label><br>
+                                <input type="text" name="username" id="username" class="form-control" required placeholder="Nhập tên đăng nhập">
+                            </div>
+                            <div class="form-group">
+                                <label for="password" class="text-dark font-weight-bold">Mật khẩu:</label><br>
+                                <input type="password" name="password" id="password" class="form-control" required placeholder="Nhập mật khẩu">
+                            </div>
+                            
+                            <div class="form-group mt-4">
+                                <input type="submit" name="login" class="btn btn-info btn-block btn-custom" value="ĐĂNG NHẬP">
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mt-3">
+                                <span class="text-muted small">Chưa có tài khoản? <a href="register.php" class="text-info font-weight-bold">Đăng ký</a></span>
+                                <a href="../admin/login.php" class="text-muted small">Quản trị viên?</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+</body>
 </html>

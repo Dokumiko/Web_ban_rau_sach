@@ -1,9 +1,8 @@
 <?php 
     include("../../conection.php"); 
     
-    // =================================================================================
     // 1. XỬ LÝ KHI SUBMIT TỪ MODAL (GIAO HÀNG CÓ THÔNG TIN SHIPPER) - PHƯƠNG THỨC POST
-    // =================================================================================
+    
     if (isset($_POST['action']) && $_POST['action'] == 'delivery_update') {
         $id = isset($_POST['id_hoadon']) ? $_POST['id_hoadon'] : '';
         $ten_shipper = $_POST['shipper_name'];
@@ -35,14 +34,14 @@
              exit();
         }
 
-        // Quay lại trang danh sách (Fallback nếu không dùng JS)
+        // Quay lại trang danh sách 
         header('location:../index.php?view=list-order');
         exit();
     }
 
-    // =================================================================================
+    
     // 2. XỬ LÝ CÁC NÚT BẤM (DUYỆT, HỦY, HOÀN THÀNH, TRẢ HÀNG, THANH TOÁN) - GET
-    // =================================================================================
+    
     if (isset($_GET['id']) && isset($_GET['action'])) {
         $id = $_GET['id'];
         $action = $_GET['action'];
@@ -57,7 +56,7 @@
                 $sql = "UPDATE hoadon SET TrangThaiDonHang = 1 WHERE ID_HoaDon = '$id'";
                 break;
             
-            case 'delivery': // Giao hàng (Dự phòng)
+            case 'delivery': // Giao hàng 
                 $sql = "UPDATE hoadon SET TrangThaiDonHang = 2 WHERE ID_HoaDon = '$id'";
                 break;
 
@@ -91,7 +90,7 @@
         }
         
         if ($is_ajax) {
-            // Trả về JSON success cho tất cả các hành động GET
+    
             header('Content-Type: application/json');
             echo json_encode(['status' => 'success', 'action' => $action, 'id' => $id]);
             exit();

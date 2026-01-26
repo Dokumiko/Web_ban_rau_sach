@@ -1,17 +1,20 @@
 <?php
 include("../conection.php");
+if (file_exists("../pusher_helper.php")) {
+    include("../pusher_helper.php"); 
+}
+date_default_timezone_set('Asia/Ho_Chi_Minh');
 session_start();
 
 // --- CẤU HÌNH TÀI KHOẢN NGÂN HÀNG (SỬA LẠI CHO ĐÚNG THÔNG TIN CỦA BẠN) ---
-define('MY_BANK_ID', 'MB'); // Mã ngân hàng (VD: MB, VCB, ACB, BIDV, TCB...)
-define('MY_ACCOUNT_NO', '0382460421'); // Số tài khoản của bạn
-define('MY_ACCOUNT_NAME', 'NGUYEN VAN A'); // Tên chủ tài khoản (Viết không dấu, in hoa)
+define('MY_BANK_ID', 'MB'); 
+define('MY_ACCOUNT_NO', '012345678'); 
+define('MY_ACCOUNT_NAME', 'DANG THE VINH'); 
 // --------------------------------------------------------------------------
 
 $ID_ThanhVien = isset($_GET['id']) ? $_GET['id'] : '';
 
 // 1. Lấy đơn hàng vừa tạo mới nhất của khách hàng này
-// Sắp xếp ID giảm dần và lấy 1 dòng để chắc chắn lấy đúng đơn vừa đặt
 $sql_getOrder = "SELECT * FROM hoadon WHERE ID_ThanhVien='$ID_ThanhVien' ORDER BY ID_HoaDon DESC LIMIT 1";
 $query_getOrder = mysqli_query($mysqli, $sql_getOrder);
 $row_getOrder = mysqli_fetch_array($query_getOrder);
@@ -32,11 +35,29 @@ if (isset($_POST['dathang'])) {
     $sql_update = "UPDATE hoadon SET HinhThucThanhToan = '$hinh_thuc' WHERE ID_HoaDon = '$id_hoadon'";
     mysqli_query($mysqli, $sql_update);
 
-    // --- SỬA LỖI 2: XÓA GIỎ HÀNG TẠI ĐÂY (SAU KHI ĐÃ CHỐT PHƯƠNG THỨC THANH TOÁN) ---
+    // --- GỬI TÍN HIỆU ĐẦY ĐỦ THÔNG TIN SANG ADMIN ---
+
+    if (function_exists('push_to_pusher')) {
+        $data_push = array(
+            'message' => 'Có đơn hàng mới!',
+            'id_don' => $id_hoadon,
+            'id_khach' => $ID_ThanhVien,                
+            'khach_hang' => $row_getCus['HoVaTen'],     
+            'sdt' => $row_getOrder['SoDienThoai'],      
+            'diachi' => $row_getOrder['DiaChi'],        
+            'tong_tien' => number_format($row_getOrder['GiaTien']) . ' đ', 
+            'thoi_gian' => date('Y-m-d H:i:s')          
+        );
+        
+        // Gửi tín hiệu đi
+        push_to_pusher($data_push);
+    }
+    // -------------------------------------------------------------------------
+
+    // Xóa giỏ hàng sau khi đã chốt phương thức thanh toán
     if(isset($_SESSION['cart'])) {
         unset($_SESSION['cart']);
     }
-    // --------------------------------------------------------------------------------
 
     if ($hinh_thuc == "Chuyển khoản") {
         // Nếu chọn Chuyển khoản -> Bật cờ hiện QR lên
@@ -128,7 +149,7 @@ if (isset($_POST['dathang'])) {
                 </div>
 
                 <div class="row">
-                    <!-- Cột trái: Thông tin tiền -->
+                    <!-- Cột phải: Thông tin tiền -->
                     <div class="col-md-5 order-md-2 mb-4">
                         <h4 class="d-flex justify-content-between align-items-center mb-3">
                             <span class="text-muted">Tổng thanh toán</span>
@@ -148,7 +169,7 @@ if (isset($_POST['dathang'])) {
                         </ul>
                     </div>
 
-                    <!-- Cột phải: Chọn thanh toán -->
+                    <!-- Cột trái: Chọn thanh toán -->
                     <div class="col-md-7 order-md-1">
                         <h4 class="mb-3">Thông tin người nhận</h4>
                         <div class="card p-3 mb-4 bg-light">

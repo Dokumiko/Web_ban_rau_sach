@@ -5,15 +5,15 @@ session_start();
 if (isset($_POST['login'])) {
   $username = $_POST['username'];
   $password = $_POST['password'];
-  $sql_getName = "SELECT * FROM quanly WHERE TenDangNhap = '$username' LIMIT 1";
-  $query_getName = mysqli_query($mysqli, $sql_getName);
-  $row_getName = mysqli_fetch_array($query_getName);
+  
+  // Logic kiểm tra đăng nhập Admin
   if ($username == '' || $password == '') {
-    $checkLogin = 'Xin nhập đủ!!';
+    $checkLogin = 'Xin nhập đủ thông tin!';
   } else {
-    $sql_login = mysqli_query($mysqli, "SELECT * FROM quanly WHERE 
-      TenDangNhap = '$username' AND MatKhau = '$password' LIMIT 1");
+    // Kiểm tra trong bảng quanly
+    $sql_login = mysqli_query($mysqli, "SELECT * FROM quanly WHERE TenDangNhap = '$username' AND MatKhau = '$password' LIMIT 1");
     $count = mysqli_num_rows($sql_login);
+    
     if ($count > 0) {
       $_SESSION['admin'] = $username;
       header("location:index.php");
@@ -23,64 +23,94 @@ if (isset($_POST['login'])) {
   }
 }
 ?>
+
 <!DOCTYPE html>
-<html>
-
+<html lang="vi">
 <head>
-  <meta charset=utf-8>
-  <title>Đăng nhập</title>
-  <link rel="stylesheet" href="../bootstrap/css/bootstrap.min.css">
-  <link rel="stylesheet" href="../bootstrap/css/bootstrap.css">
-  <link rel="stylesheet" href="../bootstrap/js/bootstrap.bundle.js">
-  <link rel="stylesheet" href="../bootstrap/js/bootstrap.bundle.min.js">
-  <link rel="stylesheet" href="login.css">
-  <link rel="stylesheet" href="../style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập Quản trị - Cửa hàng Rau Sạch</title>
+    <!-- Sử dụng chung bộ thư viện CSS như trang khách để đồng bộ -->
+    <link href="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #343a40; /* Màu nền tối cho trang Admin để phân biệt */
+            height: 100vh;
+        }
+        #login .container #login-row #login-column #login-box {
+            margin-top: 60px;
+            max-width: 600px;
+            min-height: 350px;
+            border: 1px solid #e3e3e3;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            padding: 30px;
+        }
+        #login .container #login-row #login-column #login-box #login-form {
+            padding: 20px;
+        }
+        .btn-custom {
+            background-color: #dc3545; /* Màu đỏ cho Admin */
+            color: white;
+            border-radius: 50px;
+            border: none;
+        }
+        .btn-custom:hover {
+            background-color: #c82333;
+            color: white;
+        }
+        .text-admin { color: #dc3545; }
+    </style>
 </head>
-
 <body>
-  <div class="menu">
-
-
-  </div>
-  <div id="login" class="container">
-
-    </br>
-    <!-- <div style="width: 50%;"> -->
-    <div id="login-row" class="row justify-content-center align-items-center">
-      <div style="background:#CCFFFF	" id="login-column" class="col-md-6">
-        <div id="login-box" class="col-md-12">
-          <h2 class="text-center text-info">Đăng Nhập Tài Khoản Của Bạn</h2> </br>
-          <h4 style="text-align:center;color:red">
-            <?php if (isset($checkLogin)) {
-              echo $checkLogin;
-            } else {
-              echo " ";
-            }
-            ?>
-          </h4>
-          <form method="POST" action="">
-            <tr>
-              <div class="form-group">
-                <td class="text-info">Tên đăng nhập:</td><br>
-                <td><input class="form-control" type="text" name="username"></td>
-              </div>
-              <div class="form-group">
-                <td class="text-info">Mật khẩu:</td><br>
-                <td> <input class="form-control" type="password" name="password"></td>
-              </div>
-              </br>
-              <td> <input style="margin-top: -10px" type="submit" class="btn btn-info btn-md" name="login"
-                  value="ĐĂNG NHẬP"></td>
-            </tr>
-          </form>
-          </br>
-          <!-- Thêm link quay lại trang đăng nhập thành viên -->
-          <a style="float: right;" class="text-info" href="../ThanhVien/login.php">Quay lại trang đăng nhập cho thành viên</a>
+    <div id="login">
+        <!-- Nút quay lại trang chủ -->
+        <div class="container pt-4">
+            <a href="../index.php" class="btn btn-outline-light btn-sm">
+                <i class="fas fa-arrow-left mr-1"></i> Quay lại trang chủ
+            </a>
         </div>
-      </div>
-    </div>
-  </div>
-  </div>
-</body>
 
+        <div class="container">
+            <div id="login-row" class="row justify-content-center align-items-center">
+                <div id="login-column" class="col-md-6">
+                    <div id="login-box" class="col-md-12">
+                        <form id="login-form" class="form" action="" method="post">
+                            <h3 class="text-center text-admin mb-4">QUẢN TRỊ HỆ THỐNG</h3>
+                            
+                            <!-- Thông báo lỗi -->
+                            <div style="text-align:center; color:red; min-height: 25px; font-weight:bold;">
+                                <?php echo isset($checkLogin) ? $checkLogin : ""; ?>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="username" class="text-dark font-weight-bold">Tài khoản:</label><br>
+                                <input type="text" name="username" id="username" class="form-control" required placeholder="Nhập tài khoản quản trị">
+                            </div>
+                            <div class="form-group">
+                                <label for="password" class="text-dark font-weight-bold">Mật khẩu:</label><br>
+                                <input type="password" name="password" id="password" class="form-control" required placeholder="Nhập mật khẩu">
+                            </div>
+                            
+                            <div class="form-group mt-4">
+                                <input type="submit" name="login" class="btn btn-block btn-custom" value="ĐĂNG NHẬP">
+                            </div>
+                            
+                            <div class="text-right mt-3">
+                                <a href="../ThanhVien/login.php" class="text-muted small">Đăng nhập thành viên?</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+</body>
 </html>

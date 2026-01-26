@@ -1,5 +1,7 @@
 <?php
+    // 1. Kết nối Database
 	include("../conection.php");
+    date_default_timezone_set('Asia/Ho_Chi_Minh');
 	session_start();
 
 	if (isset($_POST['submit'])) {
@@ -22,14 +24,14 @@
             }
 		}
 
-        // Tạo đơn hàng (Mặc định: Chưa thanh toán)
+        // Tạo đơn hàng (Mặc định: Chưa thanh toán, Trạng thái = 0 (Mới))
 		$sql_saveOrder = "INSERT INTO hoadon(ID_ThanhVien, ThoiGianLap, DiaChi, GiaTien, SoDienThoai, XuLy, HinhThucThanhToan, TrangThaiThanhToan, TrangThaiDonHang) 
                           VALUES('$ID_ThanhVien', '$ThoiGianLap', '$DiaChi', '$GiaTien', '$SoDienThoai', 1, 'Chưa chọn', 0, 0)";
 		
 		if(mysqli_query($mysqli, $sql_saveOrder)){
             $id_hoadon = mysqli_insert_id($mysqli);
             
-            // Lưu chi tiết
+            // Lưu chi tiết đơn hàng
             if (isset($_SESSION['cart'])) {
                 foreach ($_SESSION['cart'] as $key => $value) {
                     $id_sp = $key;
@@ -42,9 +44,8 @@
                     mysqli_query($mysqli, $sql_detail);
                 }
             }
-            // --- SỬA LỖI 2: Tạm thời KHÔNG xóa giỏ hàng ở đây ---
-            // Việc xóa giỏ hàng sẽ chuyển sang file phuongthucthanhtoan.php
-            // unset($_SESSION['cart']); 
+
+
         }
 		
         // Chuyển hướng sang trang chọn thanh toán

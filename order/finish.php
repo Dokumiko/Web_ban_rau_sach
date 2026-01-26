@@ -24,7 +24,7 @@ session_start();
       <nav class="navbar navbar-expand-lg header-custom" style="background-color: #4fc53bff;">
         <div class="container-fluid font-header-custom">
           <a class="navbar-branch" href="../index.php">
-            <img src="../image/logo/logochinh.png" height="120">
+            <img src="../image/logo/logochinh.png" height="80">
           </a>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
             data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"

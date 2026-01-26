@@ -1,12 +1,14 @@
 <?php
 include("conection.php"); 
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 ?>
 <div class="menu sticky-top ">
   <nav class="navbar navbar-expand-lg header-custom" style="background-color: #4fc53bff;">
     <div class="container-fluid font-header-custom" >
       <a class="navbar-branch" href="index.php">
-        <img src="image/logo/logochinh.png" height="120">
+        <img src="image/logo/logochinh.png" height="80">
       </a>
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
         <span class="navbar-toggler-icon"></span>

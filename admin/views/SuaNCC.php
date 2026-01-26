@@ -64,7 +64,7 @@ if (isset($_POST['submit'])) {
                 <div class="btn-group">
                     <button type="button" class="btn dropdown-toggle" data-toggle="dropdown" aria-haspopup="true"
                         aria-expanded="false">
-                        Chúc Thu
+                        Đặng Vinh
                     </button>
                     <div class="dropdown-menu dropdown-menu-right">
                         <a class="dropdown-item" href="#">Tài khoản</a>
@@ -120,7 +120,7 @@ if (isset($_POST['submit'])) {
                             <div class="nav-link-icon d-inline-flex">
                                 <i class="far fa-folder"></i>
                             </div>
-                            Bán hàng
+                            Quản lý đơn hàng
                         </a>
                         <i class="arrow fas fa-angle-right"></i>
                         <ul class="sub-menu">
@@ -132,7 +132,7 @@ if (isset($_POST['submit'])) {
                             <div class="nav-link-icon d-inline-flex">
                                 <i class="far fa-folder"></i>
                             </div>
-                            Users
+                            Quản lý thành viên
                         </a>
                         <i class="arrow fas fa-angle-right"></i>
 

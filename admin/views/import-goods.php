@@ -18,7 +18,7 @@ if (isset($_POST['btn_nhaphang'])) {
         $id_phieunhap = mysqli_insert_id($mysqli);
         
         // 2. Xử lý từng sản phẩm nhập vào
-        // Giả sử form gửi mảng product_id[] và quantity[] và price[]
+        
         $product_ids = $_POST['product_id'];
         $quantities = $_POST['quantity'];
         $prices = $_POST['price'];
