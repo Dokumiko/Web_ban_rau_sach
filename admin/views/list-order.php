@@ -44,8 +44,8 @@
            <table class="table table-striped table-bordered table-fixed">
                 <thead class="thead-dark">
                     <tr>
-                        <th style="width: 5%;">ID</th>
-                        <th style="width: 20%;">Khách hàng</th>
+                        <th style="width: 10%;">ID</th>
+                        <th style="width: 15%;">Khách hàng</th>
                         <th style="width: 12%;">Ngày đặt</th>
                         <th style="width: 15%;">Tổng tiền</th>
                         <th style="width: 15%;">Shipper</th>

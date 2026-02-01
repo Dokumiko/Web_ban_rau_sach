@@ -26,3 +26,22 @@
     width: 300px;
     height: 50px;
   }
+.space img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.hr--large {
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+.hr--large::before,
+.hr--large::after {
+    display: none !important;
+}
+

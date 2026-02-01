@@ -154,7 +154,7 @@ $query_getOrder = mysqli_query($mysqli, $sql_getOrder);
 
   <!-- MAIN CONTENT -->
   <div class="container mt-5 mb-5">
-    <h2 class="mb-4 font-weight-bold text-dark"><i class="fas fa-history mr-2 text-success"></i> Lịch sử đơn hàng</h2>
+    <h2 class="mb-4 font-weight-bold text-dark"><i class="fas fa-history mr-2 text-success"></i> Lịch sử đặt hàng</h2>
 
     <div class="history-card">
         <?php if(mysqli_num_rows($query_getOrder) > 0) { ?>
@@ -248,5 +248,7 @@ $query_getOrder = mysqli_query($mysqli, $sql_getOrder);
 <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+
+
 </body>
 </html>
